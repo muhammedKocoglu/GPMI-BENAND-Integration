@@ -1,0 +1,70 @@
+# Write Results :
+
+#The test command: dd if=/dev/zero of=/home/root/testfile.bin bs=10 count=1048576 conv=fsync
+10485760 bytes (10.0MB) copied, 8.419759 seconds, 1.2MB/s
+
+#The test command: dd if=/dev/zero of=/home/root/testfile.bin bs=100 count=1048576 conv=fsync
+104857600 bytes (100.0MB) copied, 18.720578 seconds, 5.3MB/s
+
+#The test command: dd if=/dev/zero of=/home/root/testfile.bin bs=1K count=102400 conv=fsync
+104857600 bytes (100.0MB) copied, 12.111865 seconds, 8.3MB/s
+
+#The test command: dd if=/dev/zero of=/home/root/testfile.bin bs=100K count=1024 conv=fsync
+104857600 bytes (100.0MB) copied, 11.286721 seconds, 8.9MB/s
+
+#The test command: dd if=/dev/zero of=/home/root/testfile.bin bs=1M count=100 conv=fsync
+104857600 bytes (100.0MB) copied, 11.347862 seconds, 8.8MB/s
+
+#The test command: dd if=/dev/zero of=/home/root/testfile.bin bs=10M count=10 conv=fsync
+104857600 bytes (100.0MB) copied, 11.360429 seconds, 8.8MB/s
+
+#The test command: dd if=/dev/zero of=/home/root/testfile.bin bs=100M count=1 conv=fsync
+104857600 bytes (100.0MB) copied, 11.441539 seconds, 8.7MB/s
+
+
+# Read Results :
+# Before applying the patch:
+
+#The test command: dd if=/home/root/testfile.bin of=/dev/null bs=10
+10485760 bytes (10.0MB) copied, 3.731528 seconds, 2.7MB/s
+
+#The test command: dd if=/home/root/testfile.bin of=/dev/null bs=100
+104857600 bytes (100.0MB) copied, 12.673963 seconds, 7.9MB/s
+#The test command: dd if=/home/root/testfile.bin of=/dev/null bs=1K
+104857600 bytes (100.0MB) copied, 9.566593 seconds, 10.5MB/s
+
+#The test command: dd if=/home/root/testfile.bin of=/dev/null bs=100K
+104857600 bytes (100.0MB) copied, 9.111656 seconds, 11.0MB/s
+
+#The test command: dd if=/home/root/testfile.bin of=/dev/null bs=1M
+104857600 bytes (100.0MB) copied, 9.116749 seconds, 11.0MB/s
+#The test command: dd if=/home/root/testfile.bin of=/dev/null bs=10M
+104857600 bytes (100.0MB) copied, 9.132430 seconds, 10.9MB/s
+
+#The test command: dd if=/home/root/testfile.bin of=/dev/null bs=100M
+104857600 bytes (100.0MB) copied, 9.353126 seconds, 10.7MB/s
+
+# After applying the patch:
+
+#The test command: dd if=/home/root/testfile.bin of=/dev/null bs=10
+10485760 bytes (10.0MB) copied, 3.585392 seconds, 2.8MB/s
+
+#The test command: dd if=/home/root/testfile.bin of=/dev/null bs=100
+104857600 bytes (100.0MB) copied, 10.498678 seconds, 9.5MB/s
+
+#The test command: dd if=/home/root/testfile.bin of=/dev/null bs=1K
+104857600 bytes (100.0MB) copied, 7.212970 seconds, 13.9MB/s
+
+#The test command: dd if=/home/root/testfile.bin of=/dev/null bs=100K
+104857600 bytes (100.0MB) copied, 6.794932 seconds, 14.7MB/s
+
+#The test command: dd if=/home/root/testfile.bin of=/dev/null bs=1M
+104857600 bytes (100.0MB) copied, 6.770065 seconds, 14.8MB/s
+
+#The test command: dd if=/home/root/testfile.bin of=/dev/null bs=10M
+104857600 bytes (100.0MB) copied, 6.803738 seconds, 14.7MB/s
+
+#The test command: dd if=/home/root/testfile.bin of=/dev/null bs=100M
+104857600 bytes (100.0MB) copied, 7.007175 seconds, 14.3MB/s
+
+

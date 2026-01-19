@@ -1,0 +1,16 @@
+From 37ae352779c4a94cdbab740fcc4dec7fc3b578f7 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?muhammed=20ko=C3=A7o=C4=9Flu?= <muhammedk97@gmail.com>
+Date: Mon, 19 Jan 2026 23:16:41 +0300
+Subject: [PATCH] gpmi benand ecc integration
+
+---
+ drivers/mtd/nand/raw/gpmi-nand/gpmi-nand.c | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ mode change 100755 => 100644 drivers/mtd/nand/raw/gpmi-nand/gpmi-nand.c
+
+diff --git a/drivers/mtd/nand/raw/gpmi-nand/gpmi-nand.c b/drivers/mtd/nand/raw/gpmi-nand/gpmi-nand.c
+old mode 100755
+new mode 100644
+-- 
+2.47.0
+

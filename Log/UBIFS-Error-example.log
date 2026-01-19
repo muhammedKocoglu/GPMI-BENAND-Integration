@@ -1,0 +1,53 @@
+[10767.019514] UBIFS error (ubi7:0 pid 17092): ubifs_check_node: bad CRC: calculated 0xa03df4b2, read 0x4153301f
+[10767.029753] UBIFS error (ubi7:0 pid 17092): ubifs_check_node: bad node at LEB 19:235904
+[10767.043213] 	magic          0x6101831
+[10767.046999] 	crc            0x4153301f
+[10767.050755] 	node_type      9 (indexing node)
+[10767.055141] 	group_type     0 (no node group)
+[10767.059561] 	sqnum          2651244
+[10767.063051] 	len            188
+[10767.066222] 	child_cnt      8
+[10767.069191] 	level          0
+[10767.072166] 	Branches:
+[10767.074534] 	0: LEB 33:152176 len 4144 key (2119, data, 957)
+[10767.080219] 	1: LEB 33:156320 len 4144 key (2119, data, 958)
+[10767.085899] 	2: LEB 33:160464 len 4144 key (2119, data, 959)
+[10767.091562] 	3: LEB 33:167936 len 4144 key (2119, data, 960)
+[10767.097243] 	4: LEB 33:172080 len 4144 key (2119, data, 961)
+[10767.102907] 	5: LEB 33:176224 len 4144 key (2119, data, 962)
+[10767.108586] 	6: LEB 33:180368 len 4144 key (2119, data, 963)
+[10767.122463] CPU: 0 PID: 17092 Comm: cp Tainted: G           O      5.4.47+v1.3.2+20210329182700+g5ec03d06f54e #1
+[10767.132649] Hardware name: Freescale i.MX6 Quad/DualLite (Device Tree)
+[10767.139202] [<80111874>] (unwind_backtrace) from [<8010c3ec>] (show_stack+0x10/0x14)
+[10767.146958] [<8010c3ec>] (show_stack) from [<80c144ec>] (dump_stack+0x90/0xa4)
+[10767.154195] [<80c144ec>] (dump_stack) from [<803a5b20>] (ubifs_check_node+0x1c0/0x204)
+[10767.162123] [<803a5b20>] (ubifs_check_node) from [<803a7174>] (ubifs_read_node+0x10c/0x2a8)
+[10767.170484] [<803a7174>] (ubifs_read_node) from [<803c6968>] (ubifs_load_znode+0x7c/0x454)
+[10767.178756] [<803c6968>] (ubifs_load_znode) from [<803a7b8c>] (tnc_next+0xac/0xe8)
+[10767.186331] [<803a7b8c>] (tnc_next) from [<803ac834>] (ubifs_tnc_remove_range+0x230/0x2cc)
+[10767.194601] [<803ac834>] (ubifs_tnc_remove_range) from [<803accec>] (ubifs_tnc_remove_ino+0x1a0/0x1dc)
+[10767.203914] [<803accec>] (ubifs_tnc_remove_ino) from [<803983e4>] (ubifs_jnl_delete_inode+0x78/0xe0)
+[10767.213054] [<803983e4>] (ubifs_jnl_delete_inode) from [<803a03d8>] (ubifs_evict_inode+0x94/0x14c)
+[10767.222027] [<803a03d8>] (ubifs_evict_inode) from [<80261718>] (evict+0x98/0x168)
+[10767.229520] [<80261718>] (evict) from [<80255bb4>] (do_unlinkat+0x1a4/0x274)
+[10767.236577] [<80255bb4>] (do_unlinkat) from [<80101000>] (ret_fast_syscall+0x0/0x54)
+[10767.244322] Exception stack(0xa807dfa8 to 0xa807dff0)
+[10767.249381] dfa0:                   7ed83e68 76fdf470 7ed83e68 00000002 00000011 10000000
+[10767.257563] dfc0: 7ed83e68 76fdf470 00000011 0000000a 00000003 000081a4 ffffffff 00000000
+[10767.265743] dfe0: 004d3b60 7ed83984 0049ae77 76ecf2a8
+[10767.276230] UBIFS error (ubi7:0 pid 17092): ubifs_read_node: expected node type 9
+[10767.288204] UBIFS warning (ubi7:0 pid 17092): ubifs_ro_mode.part.0: switched to read-only mode, error -117
+[10767.299194] CPU: 0 PID: 17092 Comm: cp Tainted: G           O      5.4.47+v1.3.2+20210329182700+g5ec03d06f54e #1
+[10767.309373] Hardware name: Freescale i.MX6 Quad/DualLite (Device Tree)
+[10767.315922] [<80111874>] (unwind_backtrace) from [<8010c3ec>] (show_stack+0x10/0x14)
+[10767.323673] [<8010c3ec>] (show_stack) from [<80c144ec>] (dump_stack+0x90/0xa4)
+[10767.330905] [<80c144ec>] (dump_stack) from [<803983f8>] (ubifs_jnl_delete_inode+0x8c/0xe0)
+[10767.339178] [<803983f8>] (ubifs_jnl_delete_inode) from [<803a03d8>] (ubifs_evict_inode+0x94/0x14c)
+[10767.348145] [<803a03d8>] (ubifs_evict_inode) from [<80261718>] (evict+0x98/0x168)
+[10767.355634] [<80261718>] (evict) from [<80255bb4>] (do_unlinkat+0x1a4/0x274)
+[10767.362690] [<80255bb4>] (do_unlinkat) from [<80101000>] (ret_fast_syscall+0x0/0x54)
+[10767.370433] Exception stack(0xa807dfa8 to 0xa807dff0)
+[10767.375488] dfa0:                   7ed83e68 76fdf470 7ed83e68 00000002 00000011 10000000
+[10767.383668] dfc0: 7ed83e68 76fdf470 00000011 0000000a 00000003 000081a4 ffffffff 00000000
+[10767.391845] dfe0: 004d3b60 7ed83984 0049ae77 76ecf2a8
+[10767.402505] UBIFS error (ubi7:0 pid 17092): ubifs_evict_inode: can't delete inode 2119, error -117
